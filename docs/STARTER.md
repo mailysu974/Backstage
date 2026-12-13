@@ -22,7 +22,15 @@ composer install
 
 Copiez `.env.example` en `.env` (PowerShell : `Copy-Item .env.example .env`) puis configurez votre accès SQL.
 
-Créez la base `bts_web`, importez `database/schema.sql` puis `database/seed.sql`.
+Créez la base `orpheopolis_actions` (ou celle indiquée dans votre `.env`), puis
+importez `database/schema.sql`, `database/advanced.sql` et `database/seed.sql`
+dans cet ordre. Le schéma et les données de démonstration sont à importer une
+seule fois dans une base vide. `advanced.sql` peut être réimporté pour
+reconstruire les vues, le trigger et la procédure stockée.
+
+Les six comptes de démonstration ont des mots de passe hachés aléatoires
+inutilisables ; l'authentification n'étant pas encore implémentée, aucun
+identifiant de connexion n'est fourni.
 
 Démarrez :
 
@@ -43,6 +51,9 @@ Consultez :
 - `GET /api/equipment` : renvoie un **tableau JSON**, y compris si vide.
 - `GET /api/equipment/{id}` : 200 ou 404.
 - `POST /api/equipment` : distingue **415** (média), **400** (JSON mal formé / non objet), **422** (règle métier), **201 + Location** (création).
+- `GET /api/program` : programme publié uniquement.
+- `GET /api/equipment/late-returns` : retours de matériel en retard.
+- La liste et le résumé du matériel proviennent des vues SQL ; la création passe par une procédure stockée ; un trigger historise les ajouts et modifications du matériel.
 
 Les routes API n'ouvrent pas de session PHP ; les routes HTML en utilisent une pour illustrer le CSRF.
 

@@ -1,0 +1,160 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1680" height="1200" viewBox="0 0 1680 1200">
+  <defs>
+    <style>
+      text { font-family: Arial, Helvetica, sans-serif; fill: #17324d; }
+      .title { font-size: 34px; font-weight: 700; }
+      .subtitle { font-size: 18px; fill: #53677a; }
+      .entity { fill: #ffffff; stroke: #2a7fb8; stroke-width: 3; rx: 12; }
+      .entity-head { fill: #17324d; }
+      .entity-name { fill: #ffffff; font-size: 21px; font-weight: 700; }
+      .attr { font-size: 17px; }
+      .key { font-weight: 700; text-decoration: underline; }
+      .relation { fill: #fff2d6; stroke: #c5821b; stroke-width: 3; }
+      .rel-name { font-size: 17px; font-weight: 700; text-anchor: middle; }
+      .rel-attr { font-size: 13px; fill: #71511f; text-anchor: middle; }
+      .connector { fill: none; stroke: #526b80; stroke-width: 3; }
+      .cardinality { font-size: 16px; font-weight: 700; fill: #a04425; }
+      .note { fill: #eaf3f9; stroke: #bed6e6; stroke-width: 2; rx: 10; }
+      .note-title { font-size: 18px; font-weight: 700; }
+      .note-text { font-size: 16px; }
+      .legend { font-size: 15px; fill: #53677a; }
+      .optional { font-size: 14px; fill: #a04425; font-weight: 700; }
+    </style>
+  </defs>
+  <rect width="1680" height="1200" fill="#f5f7fa"/>
+  <g transform="translate(67 48) scale(.92)">
+  <text class="title" x="60" y="58">MCD — Backstage</text>
+  <text class="subtitle" x="60" y="90">Modèle conceptuel de données · Merise · événement solidaire fictif</text>
+  <!-- Associations and connectors -->
+  <path class="connector" d="M800 330 L800 365 M800 435 L800 480"/>
+  <path class="connector" d="M440 590 L435 590 M605 590 L600 590"/>
+  <path class="connector" d="M1040 590 L1055 590 M1225 590 L1240 590"/>
+  <path class="connector" d="M1040 490 L1068 418 M1192 380 L1340 365"/>
+  <path class="connector" d="M250 720 L250 770 M250 830 L250 890"/>
+  <path class="connector" d="M400 720 V820 H1040 V780 M1200 780 H1660 V300 H1620"/>
+
+  <!-- EVENT -->
+  <g>
+    <rect class="entity" x="600" y="135" width="400" height="195"/>
+    <path class="entity-head" d="M612 135 H988 Q1000 135 1000 147 V183 H600 V147 Q600 135 612 135 Z"/>
+    <text class="entity-name" x="620" y="168">ÉVÉNEMENT</text>
+    <text class="attr key" x="620" y="211"># id_événement</text>
+    <text class="attr" x="620" y="237">titre · description</text>
+    <text class="attr" x="620" y="263">début · fin · état</text>
+    <text class="attr" x="620" y="289">créé_le · modifié_le</text>
+  </g>
+
+  <!-- INCIDENT -->
+  <g>
+    <rect class="entity" x="1240" y="135" width="380" height="230"/>
+    <path class="entity-head" d="M1252 135 H1608 Q1620 135 1620 147 V183 H1240 V147 Q1240 135 1252 135 Z"/>
+    <text class="entity-name" x="1260" y="168">INCIDENT</text>
+    <text class="attr key" x="1260" y="211"># id_incident</text>
+    <text class="attr" x="1260" y="237">titre · description · état</text>
+    <text class="attr" x="1260" y="263">créé_le · résolu_le</text>
+    <text class="attr" x="1260" y="311">déclaré_par (facultatif)</text>
+  </g>
+
+  <!-- USER -->
+  <g>
+    <rect class="entity" x="60" y="460" width="380" height="260"/>
+    <path class="entity-head" d="M72 460 H428 Q440 460 440 472 V508 H60 V472 Q60 460 72 460 Z"/>
+    <text class="entity-name" x="80" y="493">UTILISATEUR</text>
+    <text class="attr key" x="80" y="538"># id_utilisateur</text>
+    <text class="attr" x="80" y="564">prénom · nom · courriel unique</text>
+    <text class="attr" x="80" y="590">mot_de_passe_hash · rôle</text>
+    <text class="attr" x="80" y="616">actif · créé_le · modifié_le</text>
+    <text class="attr" x="80" y="675">ADMIN · RESPONSABLE · BÉNÉVOLE</text>
+  </g>
+
+  <!-- ACTIVITY -->
+  <g>
+    <rect class="entity" x="600" y="480" width="440" height="260"/>
+    <path class="entity-head" d="M612 480 H1028 Q1040 480 1040 492 V528 H600 V492 Q600 480 612 480 Z"/>
+    <text class="entity-name" x="620" y="513">ACTIVITÉ</text>
+    <text class="attr key" x="620" y="558"># id_activité</text>
+    <text class="attr" x="620" y="584">titre · description · lieu</text>
+    <text class="attr" x="620" y="610">début · fin · état</text>
+    <text class="attr" x="620" y="636">effectif_minimum</text>
+    <text class="attr" x="620" y="675">rattachée à un événement</text>
+    <text class="attr" x="620" y="710">créé_le · modifié_le</text>
+  </g>
+
+  <!-- EQUIPMENT -->
+  <g>
+    <rect class="entity" x="1240" y="460" width="380" height="220"/>
+    <path class="entity-head" d="M1252 460 H1608 Q1620 460 1620 472 V508 H1240 V472 Q1240 460 1252 460 Z"/>
+    <text class="entity-name" x="1260" y="493">ÉQUIPEMENT</text>
+    <text class="attr key" x="1260" y="538"># id_équipement</text>
+    <text class="attr" x="1260" y="564">nom · quantité</text>
+    <text class="attr" x="1260" y="590">disponibilité</text>
+    <text class="attr" x="1260" y="616">créé_le · modifié_le</text>
+  </g>
+
+  <!-- AUDIT LOG -->
+  <g>
+    <rect class="entity" x="60" y="890" width="380" height="200"/>
+    <path class="entity-head" d="M72 890 H428 Q440 890 440 902 V938 H60 V902 Q60 890 72 890 Z"/>
+    <text class="entity-name" x="80" y="923">JOURNAL / AUDIT_LOGS</text>
+    <text class="attr key" x="80" y="968"># id_journal</text>
+    <text class="attr" x="80" y="994">type_entité · id_entité</text>
+    <text class="attr" x="80" y="1020">action · détails · créé_le</text>
+    <text class="attr" x="80" y="1062">référence d'entité logique</text>
+  </g>
+
+  <!-- Relationship diamonds -->
+  <g>
+    <polygon class="relation" points="800,365 890,400 800,435 710,400"/>
+    <text class="rel-name" x="800" y="397">COMPREND</text>
+    <text class="rel-attr" x="800" y="417">—</text>
+    <text class="cardinality" x="820" y="353">(0,N)</text>
+    <text class="cardinality" x="820" y="461">(1,1)</text>
+  </g>
+  <g>
+    <polygon class="relation" points="520,552 605,590 520,628 435,590"/>
+    <text class="rel-name" x="520" y="586">AFFECTER</text>
+    <text class="rel-attr" x="520" y="607">état · créé_le</text>
+    <text class="cardinality" x="446" y="570">(0,N)</text>
+    <text class="cardinality" x="570" y="570">(0,N)</text>
+  </g>
+  <g>
+    <polygon class="relation" points="1140,552 1225,590 1140,628 1055,590"/>
+    <text class="rel-name" x="1140" y="586">DEMANDER</text>
+    <text class="rel-attr" x="1140" y="607">qté · état · dates</text>
+    <text class="cardinality" x="1059" y="570">(0,N)</text>
+    <text class="cardinality" x="1190" y="570">(0,N)</text>
+  </g>
+  <g>
+    <polygon class="relation" points="1110,342 1192,380 1110,418 1028,380"/>
+    <text class="rel-name" x="1110" y="377">CONCERNER</text>
+    <text class="rel-attr" x="1110" y="398">—</text>
+    <text class="cardinality" x="985" y="458">(0,N)</text>
+    <text class="cardinality" x="1180" y="353">(1,1)</text>
+  </g>
+  <g>
+    <polygon class="relation" points="250,770 325,800 250,830 175,800"/>
+    <text class="rel-name" x="250" y="797">RÉDIGER</text>
+    <text class="rel-attr" x="250" y="817">auteur facultatif</text>
+    <text class="cardinality" x="265" y="757">(0,N)</text>
+    <text class="cardinality" x="265" y="854">(0,1)</text>
+  </g>
+  <g>
+    <polygon class="relation" points="1120,740 1200,780 1120,820 1040,780"/>
+    <text class="rel-name" x="1120" y="777">DÉCLARER</text>
+    <text class="rel-attr" x="1120" y="798">facultatif</text>
+    <text class="cardinality" x="430" y="810">(0,N)</text>
+    <text class="optional" x="1625" y="290">(0,1)</text>
+  </g>
+
+  <rect class="note" x="520" y="850" width="1090" height="285"/>
+  <text class="note-title" x="550" y="890">Associations et règles métier</text>
+  <text class="note-text" x="550" y="925">• Un événement comprend plusieurs activités ; une activité dépend d'un seul événement.</text>
+  <text class="note-text" x="550" y="957">• Affecter : N–N entre utilisateur et activité ; une paire ne peut être enregistrée qu'une fois.</text>
+  <text class="note-text" x="550" y="989">• Demander : N–N entre activité et équipement ; quantité et état sont portés par l'association.</text>
+  <text class="note-text" x="550" y="1021">• Un incident concerne une activité ; un utilisateur peut le déclarer (0,N / 0,1, facultatif).</text>
+  <text class="note-text" x="550" y="1053">• B1 : créneaux jointifs · B3 : stock simultané · B5 : effectif minimum · B8 : retours tardifs.</text>
+  <text class="legend" x="550" y="1085">Légende : rectangle = entité · losange = association.</text>
+  <text class="legend" x="550" y="1112">Cardinalités : (0,N) plusieurs · (1,1) obligatoire · (0,1) facultatif.</text>
+  <text class="legend" x="60" y="1180">Projet pédagogique indépendant · données fictives · aucune donnée de bénéficiaire</text>
+  </g>
+</svg>

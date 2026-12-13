@@ -11,6 +11,7 @@ declare(strict_types=1);
  */
 use App\Http\HttpInputException;
 use App\Http\JsonInput;
+use App\Http\SessionSecurity;
 use Slim\Psr7\Factory\ServerRequestFactory;
 use Slim\Psr7\Factory\StreamFactory;
 
@@ -50,4 +51,25 @@ expectHttpError(415, 'text/plain', '{"name":"A"}');
 expectHttpError(400, 'application/json', '{"name":}');
 expectHttpError(400, 'application/json', '[]');
 
-echo "Contrat JsonInput : 4 scénarios verts.\n";
+SessionSecurity::start();
+$_SESSION = [];
+$csrf = SessionSecurity::csrfToken();
+if (!preg_match('/\A[a-f0-9]{64}\z/', $csrf)
+    || !SessionSecurity::verifyCsrf($csrf)
+    || SessionSecurity::verifyCsrf(null)
+    || SessionSecurity::verifyCsrf('wrong-token')
+) {
+    throw new RuntimeException('La validation CSRF doit accepter uniquement le jeton de session.');
+}
+
+$_SESSION['user'] = ['role' => 'MANAGER'];
+if (!SessionSecurity::hasRole(['ADMIN', 'MANAGER'])
+    || SessionSecurity::hasRole(['VOLUNTEER'])
+) {
+    throw new RuntimeException('Le contrôle des rôles doit respecter le rôle de session.');
+}
+
+$_SESSION = [];
+session_destroy();
+
+echo "Contrat HTTP et sécurité : 10 scénarios verts.\n";

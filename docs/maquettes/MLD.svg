@@ -1,0 +1,156 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1800" height="1390" viewBox="0 0 1800 1390">
+  <defs>
+    <style>
+      text { font-family: Arial, Helvetica, sans-serif; fill: #17324d; }
+      .title { font-size: 34px; font-weight: 700; }
+      .subtitle { font-size: 18px; fill: #53677a; }
+      .table { fill: #ffffff; stroke: #2a7fb8; stroke-width: 3; rx: 10; }
+      .table-head { fill: #17324d; }
+      .table-name { fill: #ffffff; font-size: 20px; font-weight: 700; }
+      .field { font-size: 17px; }
+      .pk { fill: #9c3d32; font-weight: 700; }
+      .fk { fill: #2a6b45; font-weight: 700; }
+      .uq { fill: #a26712; font-weight: 700; }
+      .note { fill: #eaf3f9; stroke: #bed6e6; stroke-width: 2; rx: 10; }
+      .note-title { font-size: 18px; font-weight: 700; }
+      .note-text { font-size: 16px; }
+      .legend { font-size: 15px; fill: #53677a; }
+      .line { stroke: #9cb1c1; stroke-width: 2; }
+      .fk-link { fill: none; stroke: #526b80; stroke-width: 3; }
+    </style>
+  </defs>
+  <rect width="1800" height="1390" fill="#f5f7fa"/>
+  <g transform="translate(72 56) scale(.92)">
+  <text class="title" x="60" y="58">MLD — Backstage</text>
+  <text class="subtitle" x="60" y="90">Modèle logique de données · tables, clés et contraintes · MySQL / MariaDB</text>
+  <!-- FK-to-PK relationships: draw before the tables so links stay behind them. -->
+  <path class="fk-link" d="M320 430 V520"/>
+  <path class="fk-link" d="M900 400 V520"/>
+  <path class="fk-link" d="M570 650 H650"/>
+  <path class="fk-link" d="M1490 380 V520"/>
+  <path class="fk-link" d="M1150 650 H1240"/>
+  <path class="fk-link" d="M900 800 V900"/>
+  <path class="fk-link" d="M70 390 H40 V850 H600 V1050 H620"/>
+  <path class="fk-link" d="M570 390 H610 V1210 H1470 V1200"/>
+
+  <!-- USERS -->
+  <g>
+    <rect class="table" x="70" y="130" width="500" height="300"/>
+    <path class="table-head" d="M80 130 H560 Q570 130 570 140 V184 H70 V140 Q70 130 80 130 Z"/>
+    <text class="table-name" x="92" y="164">USERS — utilisateurs</text>
+    <text class="field pk" x="92" y="216">PK  id</text>
+    <text class="field" x="92" y="246">first_name · last_name</text>
+    <text class="field uq" x="92" y="276">UQ  email</text>
+    <text class="field" x="92" y="306">password_hash · role · is_active</text>
+    <text class="field" x="92" y="336">created_at · updated_at</text>
+    <line class="line" x1="88" y1="356" x2="552" y2="356"/>
+    <text class="legend" x="92" y="391">Rôles : ADMIN · MANAGER · VOLUNTEER</text>
+  </g>
+
+  <!-- EVENTS -->
+  <g>
+    <rect class="table" x="650" y="130" width="500" height="270"/>
+    <path class="table-head" d="M660 130 H1140 Q1150 130 1150 140 V184 H650 V140 Q650 130 660 130 Z"/>
+    <text class="table-name" x="672" y="164">EVENTS — événements</text>
+    <text class="field pk" x="672" y="216">PK  id</text>
+    <text class="field" x="672" y="246">title · description</text>
+    <text class="field" x="672" y="276">starts_at · ends_at · status</text>
+    <text class="field" x="672" y="306">created_at · updated_at</text>
+    <line class="line" x1="668" y1="326" x2="1132" y2="326"/>
+    <text class="legend" x="672" y="362">CHECK : ends_at &gt; starts_at</text>
+  </g>
+
+  <!-- ACTIVITIES -->
+  <g transform="translate(-580 390)">
+    <rect class="table" x="1230" y="130" width="500" height="330"/>
+    <path class="table-head" d="M1240 130 H1720 Q1730 130 1730 140 V184 H1230 V140 Q1230 130 1240 130 Z"/>
+    <text class="table-name" x="1252" y="164">ACTIVITIES — activités</text>
+    <text class="field pk" x="1252" y="216">PK  id</text>
+    <text class="field fk" x="1252" y="246">FK  event_id → EVENTS.id</text>
+    <text class="field" x="1252" y="276">title · description · location</text>
+    <text class="field" x="1252" y="306">starts_at · ends_at · status</text>
+    <text class="field" x="1252" y="336">min_volunteers · created_at · updated_at</text>
+    <line class="line" x1="1248" y1="356" x2="1712" y2="356"/>
+    <text class="legend" x="1252" y="392">CHECK : ends_at &gt; starts_at</text>
+    <text class="legend" x="1252" y="420">Une activité appartient à un événement.</text>
+  </g>
+
+  <!-- ASSIGNMENTS -->
+  <g>
+    <rect class="table" x="70" y="520" width="500" height="250"/>
+    <path class="table-head" d="M80 520 H560 Q570 520 570 530 V574 H70 V530 Q70 520 80 520 Z"/>
+    <text class="table-name" x="92" y="554">ASSIGNMENTS — affectations</text>
+    <text class="field pk" x="92" y="606">PK  id</text>
+    <text class="field fk" x="92" y="636">FK  activity_id → ACTIVITIES.id</text>
+    <text class="field fk" x="92" y="666">FK  user_id → USERS.id</text>
+    <text class="field" x="92" y="696">status · created_at</text>
+    <line class="line" x1="88" y1="716" x2="552" y2="716"/>
+    <text class="legend" x="92" y="748">UQ (activity_id, user_id)</text>
+  </g>
+
+  <!-- EQUIPMENT -->
+  <g transform="translate(590 -390)">
+    <rect class="table" x="650" y="520" width="500" height="250"/>
+    <path class="table-head" d="M660 520 H1140 Q1150 520 1150 530 V574 H650 V530 Q650 520 660 520 Z"/>
+    <text class="table-name" x="672" y="554">EQUIPMENT — équipements</text>
+    <text class="field pk" x="672" y="606">PK  id</text>
+    <text class="field" x="672" y="636">name · quantity · status</text>
+    <text class="field" x="672" y="666">created_at · updated_at</text>
+    <line class="line" x1="668" y1="686" x2="1132" y2="686"/>
+    <text class="legend" x="672" y="718">quantity ≥ 0</text>
+    <text class="legend" x="672" y="746">Statut : AVAILABLE · MAINTENANCE · UNAVAILABLE</text>
+  </g>
+
+  <!-- EQUIPMENT ALLOCATIONS -->
+  <g transform="translate(10 0)">
+    <rect class="table" x="1230" y="520" width="500" height="330"/>
+    <path class="table-head" d="M1240 520 H1720 Q1730 520 1730 530 V574 H1230 V530 Q1230 520 1240 520 Z"/>
+    <text class="table-name" x="1252" y="554">EQUIPMENT_ALLOCATIONS</text>
+    <text class="field pk" x="1252" y="606">PK  id</text>
+    <text class="field fk" x="1252" y="636">FK  activity_id → ACTIVITIES.id</text>
+    <text class="field fk" x="1252" y="666">FK  equipment_id → EQUIPMENT.id</text>
+    <text class="field" x="1252" y="696">quantity_requested · status</text>
+    <text class="field" x="1252" y="726">expected_return_at NULL · actual_return_at NULL</text>
+    <text class="field" x="1252" y="756">created_at · updated_at</text>
+    <line class="line" x1="1248" y1="776" x2="1712" y2="776"/>
+    <text class="legend" x="1252" y="804">UQ (activity_id, equipment_id)</text>
+    <text class="legend" x="1252" y="832">CHECK : quantity &gt; 0 ; actual ⇒ expected</text>
+  </g>
+
+  <!-- INCIDENTS -->
+  <g transform="translate(360 30)">
+    <rect class="table" x="260" y="870" width="560" height="300"/>
+    <path class="table-head" d="M270 870 H810 Q820 870 820 880 V924 H260 V880 Q260 870 270 870 Z"/>
+    <text class="table-name" x="282" y="904">INCIDENTS — incidents</text>
+    <text class="field pk" x="282" y="956">PK  id</text>
+    <text class="field fk" x="282" y="986">FK  activity_id → ACTIVITIES.id</text>
+    <text class="field fk" x="282" y="1016">FK  reported_by → USERS.id (NULL)</text>
+    <text class="field" x="282" y="1046">title · description · status</text>
+    <text class="field" x="282" y="1076">created_at · resolved_at (NULL)</text>
+    <line class="line" x1="278" y1="1096" x2="802" y2="1096"/>
+    <text class="legend" x="282" y="1132">L'activité est obligatoire ; le déclarant est facultatif.</text>
+  </g>
+
+  <!-- AUDIT LOGS -->
+  <g transform="translate(250 30)">
+    <rect class="table" x="940" y="870" width="560" height="300"/>
+    <path class="table-head" d="M950 870 H1490 Q1500 870 1500 880 V924 H940 V880 Q940 870 950 870 Z"/>
+    <text class="table-name" x="962" y="904">AUDIT_LOGS — historique</text>
+    <text class="field pk" x="962" y="956">PK  id</text>
+    <text class="field fk" x="962" y="986">FK  actor_user_id → USERS.id (NULL)</text>
+    <text class="field" x="962" y="1016">entity_type · entity_id · action</text>
+    <text class="field" x="962" y="1046">details · created_at</text>
+    <line class="line" x1="958" y1="1066" x2="1482" y2="1066"/>
+    <text class="legend" x="962" y="1102">entity_type + entity_id : référence logique polymorphe</text>
+    <text class="legend" x="962" y="1132">L'acteur est facultatif pour une action système.</text>
+  </g>
+
+  <rect class="note" x="70" y="1225" width="1660" height="165"/>
+  <text class="note-title" x="94" y="1252">Légende des liens et cardinalités</text>
+  <text class="note-text" x="94" y="1280">Chaque trait relie une FK à sa PK : parent 1 → 0..N enfants ; côté enfant, (1,1) est obligatoire et (0,1) facultatif (NULL).</text>
+  <text class="legend" x="94" y="1303">EVENTS → ACTIVITIES · USERS → ASSIGNMENTS · ACTIVITIES → ASSIGNMENTS · ACTIVITIES → EQUIPMENT_ALLOCATIONS</text>
+  <text class="legend" x="94" y="1325">EQUIPMENT → EQUIPMENT_ALLOCATIONS · ACTIVITIES → INCIDENTS · USERS → INCIDENTS (0,1) · USERS → AUDIT_LOGS (0,1)</text>
+  <text class="legend" x="94" y="1349">PK : clé primaire · FK : clé étrangère vers PK · UQ : unique · NULL : facultatif · Traits : liens FK–PK</text>
+  <text class="note-title" x="94" y="1377">Règles métier : B1 chevauchements · B3 stock · B5 effectif avant READY · B8 retours tardifs</text>
+  </g>
+</svg>

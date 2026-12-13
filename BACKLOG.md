@@ -50,4 +50,4 @@ Légende : ⬜ à faire · 🟨 en cours · ✅ terminé (démontrable, contrôl
 - ✅ Déploiement documenté (installation MAMP/Windows, base SQL et démarrage)
 - 🟨 Évolution client / rapport d'incident : rapport et test prêts ; issue liée et commentaire de clôture non publiés (authentification GitHub requise)
 - ✅ Recette et démonstration vérifiées localement : HTTP, MySQL, API, vitrine et règles métier
-- ⬜ Tag de release
+- ✅ Tag de release `v1.0.0`

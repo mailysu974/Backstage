@@ -1,11 +1,11 @@
 # Rapport d’investigation — INC-MAI-01
 
-**Projet :** Backstage — événement fictif  
-**Date d’investigation :** 26 novembre 2026  
-**Issue reçue :** [AstrowareConception/BTS2-projets-web#5](https://github.com/AstrowareConception/BTS2-projets-web/issues/5)  
-**Issue de suivi :** à créer dans `mailysu974/Backstage` (publication GitHub en attente d’authentification)  
-**Version :** arbre de travail basé sur `6b82e92` ; modifications locales non commitées  
-**Environnement :** PHP MAMP 8.3.1 avec `pdo_mysql`, application PHP/Slim et base MySQL configurée pour la recette ; données de test fictives créées puis supprimées par le test  
+**Projet :** Backstage — événement fictif
+**Date d’investigation :** 26 novembre 2026
+**Issue reçue :** [AstrowareConception/BTS2-projets-web#5](https://github.com/AstrowareConception/BTS2-projets-web/issues/5)
+**Issue de suivi :** à créer dans `mailysu974/Backstage` (publication GitHub en attente d’authentification)
+**Version :** livrée dans les commits `65000a2` et `49a0cb3`
+**Environnement :** PHP MAMP 8.3.1 avec `pdo_mysql`, application PHP/Slim et base MySQL configurée pour la recette ; données de test fictives créées puis supprimées par le test
 **Statut proposé :** Non reproduit — protections vérifiées dans les conditions testées
 
 ## 1. Qualification

@@ -24,6 +24,16 @@ final class EquipmentService
         return $this->repository->all();
     }
 
+    public function summary(): array
+    {
+        return $this->repository->summary();
+    }
+
+    public function lateReturns(): array
+    {
+        return $this->repository->lateReturns();
+    }
+
     public function get(int $id): ?array
     {
         return $this->repository->find($id);
@@ -54,6 +64,18 @@ final class EquipmentService
             throw new InvalidArgumentException('Le statut fourni est invalide.');
         }
 
-        return $this->repository->create($name, $status);
+        $rawQuantity = $input['quantity'] ?? 1;
+        if (!is_int($rawQuantity) && !is_string($rawQuantity)) {
+            throw new InvalidArgumentException('La quantité doit être un entier.');
+        }
+
+        $quantity = filter_var($rawQuantity, FILTER_VALIDATE_INT);
+        if ($quantity === false || $quantity < 0 || $quantity > 4294967295) {
+            throw new InvalidArgumentException(
+                'La quantité doit être un entier positif ou nul.'
+            );
+        }
+
+        return $this->repository->create($name, $quantity, $status);
     }
 }

@@ -7,8 +7,10 @@ namespace App\Controller;
 use App\Http\HttpInputException;
 use App\Http\JsonInput;
 use App\Http\JsonResponder;
+use App\Http\SessionSecurity;
 use App\Http\ViewRenderer;
 use App\Service\EquipmentService;
+use App\Service\ProgramService;
 use InvalidArgumentException;
 use Psr\Http\Message\ResponseInterface;
 use Psr\Http\Message\ServerRequestInterface;
@@ -17,6 +19,7 @@ final class EquipmentController
 {
     public function __construct(
         private EquipmentService $service,
+        private ProgramService $programService,
         private ViewRenderer $renderer
     ) {
     }
@@ -25,41 +28,44 @@ final class EquipmentController
         ServerRequestInterface $request,
         ResponseInterface $response
     ): ResponseInterface {
-        return $this->renderer->render($response, 'home', [
-            'equipment' => $this->service->list(),
-            'error' => null,
-            'csrf' => $this->csrfToken(),
-        ]);
+        return $this->renderer->render($response, 'home', $this->pageData());
     }
 
     public function webCreate(
         ServerRequestInterface $request,
         ResponseInterface $response
     ): ResponseInterface {
+        if (!SessionSecurity::hasRole(['ADMIN', 'MANAGER'])) {
+            return $this->renderer->render(
+                $response,
+                'home',
+                $this->pageData('Connexion responsable requise pour ajouter du matériel.'),
+                403
+            );
+        }
+
         $data = $request->getParsedBody();
         $data = is_array($data) ? $data : [];
 
-        // La session est utilisée uniquement pour la vue HTML et son CSRF.
         $received = $data['csrf'] ?? null;
-        $validToken = is_string($received)
-            && hash_equals($this->csrfToken(), $received);
-
-        if (!$validToken) {
-            return $this->renderer->render($response, 'home', [
-                'equipment' => $this->service->list(),
-                'error' => 'Requête refusée : jeton CSRF absent ou invalide.',
-                'csrf' => $this->csrfToken(),
-            ], 403);
+        if (!SessionSecurity::verifyCsrf($received)) {
+            return $this->renderer->render(
+                $response,
+                'home',
+                $this->pageData('Requête refusée : jeton CSRF absent ou invalide.'),
+                403
+            );
         }
 
         try {
             $this->service->create($data);
         } catch (InvalidArgumentException $exception) {
-            return $this->renderer->render($response, 'home', [
-                'equipment' => $this->service->list(),
-                'error' => $exception->getMessage(),
-                'csrf' => $this->csrfToken(),
-            ], 422);
+            return $this->renderer->render(
+                $response,
+                'home',
+                $this->pageData($exception->getMessage()),
+                422
+            );
         }
 
         // Le navigateur recharge ensuite en GET : pas de double POST au rafraîchissement.
@@ -74,6 +80,20 @@ final class EquipmentController
     ): ResponseInterface {
         // Le contrat du cours demande un tableau JSON, y compris [].
         return JsonResponder::respond($response, $this->service->list());
+    }
+
+    public function apiLateReturns(
+        ServerRequestInterface $request,
+        ResponseInterface $response
+    ): ResponseInterface {
+        return JsonResponder::respond($response, $this->service->lateReturns());
+    }
+
+    public function apiProgram(
+        ServerRequestInterface $request,
+        ResponseInterface $response
+    ): ResponseInterface {
+        return JsonResponder::respond($response, $this->programService->published());
     }
 
     public function apiShow(
@@ -97,6 +117,20 @@ final class EquipmentController
         ServerRequestInterface $request,
         ResponseInterface $response
     ): ResponseInterface {
+        if (!SessionSecurity::hasRole(['ADMIN', 'MANAGER'])) {
+            return JsonResponder::respond($response, [
+                'error' => 'FORBIDDEN',
+                'message' => 'Réservé aux administrateurs et responsables.',
+            ], 403);
+        }
+
+        if (!SessionSecurity::verifyCsrf($request->getHeaderLine('X-CSRF-Token'))) {
+            return JsonResponder::respond($response, [
+                'error' => 'CSRF_FAILED',
+                'message' => 'Jeton CSRF absent ou invalide.',
+            ], 403);
+        }
+
         try {
             $input = JsonInput::readObject($request);
             $equipment = $this->service->create($input);
@@ -116,26 +150,17 @@ final class EquipmentController
             ->withHeader('Location', '/api/equipment/' . $equipment['id']);
     }
 
-    /**
-     * Pour cette démo, seule l'interface HTML utilise une session.
-     * Les routes /api ne lisent pas la session PHP.
-     */
-    private function csrfToken(): string
+    private function pageData(?string $error = null): array
     {
-        if (session_status() !== PHP_SESSION_ACTIVE) {
-            session_set_cookie_params([
-                'path' => '/',
-                'secure' => (!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off'),
-                'httponly' => true,
-                'samesite' => 'Lax',
-            ]);
-            session_start();
-        }
-
-        if (!isset($_SESSION['csrf']) || !is_string($_SESSION['csrf'])) {
-            $_SESSION['csrf'] = bin2hex(random_bytes(32));
-        }
-
-        return $_SESSION['csrf'];
+        return [
+            'equipment' => $this->service->list(),
+            'equipmentSummary' => $this->service->summary(),
+            'lateReturns' => $this->service->lateReturns(),
+            'program' => $this->programService->published(),
+            'error' => $error,
+            'csrf' => SessionSecurity::csrfToken(),
+            'user' => SessionSecurity::user(),
+            'canManage' => SessionSecurity::hasRole(['ADMIN', 'MANAGER']),
+        ];
     }
 }
